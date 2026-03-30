@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>Cancel Order</h2>
+<mat-dialog-content>
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>Reason for cancellation</mat-label>
+    <textarea matInput [(ngModel)]="reason" rows="3"></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Back</button>
+  <button mat-raised-button color="warn" (click)="confirm()">Cancel Order</button>
+</mat-dialog-actions>

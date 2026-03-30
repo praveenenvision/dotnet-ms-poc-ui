@@ -1,0 +1,18 @@
+mat-card {
+  max-width: 800px;
+  margin: 20px auto;
+}
+.order-info {
+  margin: 16px 0;
+  p {
+    margin: 8px 0;
+  }
+}
+.full-width {
+  width: 100%;
+}
+mat-card-actions {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+}

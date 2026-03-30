@@ -1,0 +1,46 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Place New Order</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Customer Email</mat-label>
+      <input matInput type="email" [(ngModel)]="customerEmail" required placeholder="customer@example.com">
+    </mat-form-field>
+
+    <h3>Order Items</h3>
+    <div *ngFor="let item of items; let i = index" class="item-row">
+      <mat-form-field appearance="outline" class="product-select">
+        <mat-label>Product</mat-label>
+        <mat-select [(ngModel)]="item.productId" required>
+          <mat-option *ngFor="let p of products" [value]="p.id">
+            {{ p.name }} - ${{ p.price | number:'1.2-2' }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="quantity-field">
+        <mat-label>Quantity</mat-label>
+        <input matInput type="number" [(ngModel)]="item.quantity" min="1" required>
+      </mat-form-field>
+
+      <button mat-icon-button color="warn" (click)="removeItem(i)" *ngIf="items.length > 1">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+
+    <button mat-stroked-button color="primary" (click)="addItem()">
+      <mat-icon>add</mat-icon> Add Item
+    </button>
+
+    <div class="total-section">
+      <h3>Estimated Total: ${{ getTotal() | number:'1.2-2' }}</h3>
+    </div>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="submit()" [disabled]="!customerEmail || items.length === 0">
+      Place Order
+    </button>
+    <button mat-button routerLink="/orders">Cancel</button>
+  </mat-card-actions>
+</mat-card>
