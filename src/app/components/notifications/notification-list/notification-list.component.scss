@@ -1,0 +1,71 @@
+.notification-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.trace-id-field {
+  flex: 1;
+  max-width: 500px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.no-data {
+  text-align: center;
+  padding: 24px;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.trace-id {
+  font-family: monospace;
+  font-size: 0.85em;
+  cursor: default;
+}
+
+.event-placed {
+  background-color: #1976d2 !important;
+  color: white !important;
+}
+
+.event-confirmed {
+  background-color: #388e3c !important;
+  color: white !important;
+}
+
+.event-modified {
+  background-color: #f57c00 !important;
+  color: white !important;
+}
+
+.event-cancelled {
+  background-color: #d32f2f !important;
+  color: white !important;
+}
+
+.event-inventory {
+  background-color: #7b1fa2 !important;
+  color: white !important;
+}
